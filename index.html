@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recipe Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🍲 Smart Recipe Finder</h1>
+    <p>Discover delicious recipes every day!</p>
+    <div class="user-area">
+        <span id="welcome"></span>
+        <button onclick="showAuth()">Login / Register</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<section id="authSection" class="auth">
+    <h2>User Login / Registration</h2>
+    <input type="text" id="username" placeholder="Enter username">
+    <input type="password" id="password" placeholder="Enter password">
+    <div>
+        <button onclick="register()">Register</button>
+        <button onclick="login()">Login</button>
+        <button onclick="hideAuth()">Close</button>
+    </div>
+    <p id="authMessage"></p>
+</section>
+
+<section class="search-section">
+    <h2>Find Your Favourite Recipe ❤️</h2>
+
+    <input type="text" id="searchInput"
+           placeholder="Search recipe name...">
+
+    <input type="text" id="ingredientInput"
+           placeholder="Enter ingredients (e.g. rice, tomato)">
+
+    <select id="category">
+        <option value="All">All Categories</option>
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Dessert">Dessert</option>
+    </select>
+
+    <select id="timeFilter">
+        <option value="All">Any Cooking Time</option>
+        <option value="20">Under 20 minutes</option>
+        <option value="30">Under 30 minutes</option>
+        <option value="45">Under 45 minutes</option>
+    </select>
+
+    <button onclick="searchRecipes()">Search Recipes</button>
+    <button onclick="displayRecipes(recipes)">Show All</button>
+</section>
+
+<section class="dashboard">
+    <div class="stat">
+        <h2 id="recipeCount">0</h2>
+        <p>Recipes</p>
+    </div>
+    <div class="stat">
+        <h2 id="favoriteCount">0</h2>
+        <p>My Favourites</p>
+    </div>
+</section>
+
+<div class="filter-buttons">
+    <button onclick="displayRecipes(recipes)">All Recipes</button>
+    <button onclick="showFavorites()">❤️ Favourites</button>
+</div>
+
+<h2 class="heading">Recommended Recipes</h2>
+
+<div class="recipe-container" id="recipeContainer"></div>
+
+<div id="recipeDetails" class="details"></div>
+
+<footer>
+    <p>© 2026 Smart Recipe Finder | Made with ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
